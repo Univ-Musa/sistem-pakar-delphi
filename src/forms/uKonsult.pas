@@ -228,7 +228,8 @@ begin
       'Penyebab   : ' + DM.Q2.FieldByName('penyebab').AsString + sLineBreak + sLineBreak +
       'Diagnosa   : ' + DM.Q2.FieldByName('diagnosa').AsString + sLineBreak + sLineBreak +
       'Pengobatan : ' + DM.Q2.FieldByName('pengobatan').AsString + sLineBreak + sLineBreak +
-      'Pencegahan : ' + DM.Q2.FieldByName('pencegahan').AsString,
+      'Pencegahan : ' + DM.Q2.FieldByName('pencegahan').AsString + sLineBreak + sLineBreak +
+      '[Tersimpan atas nama: ' + PasienStr + ']',
       mtInformation, [mbOK], 0);
   end;
 end;

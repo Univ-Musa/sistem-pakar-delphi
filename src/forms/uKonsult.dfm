@@ -246,9 +246,9 @@ object frmKonsult: TfrmKonsult
     object BtnDetail: TButton
       Left = 136
       Top = 15
-      Width = 120
+      Width = 135
       Height = 32
-      Caption = '&Detail Penyakit'
+      Caption = '&Simpan && Detail'
       TabOrder = 1
       OnClick = BtnDetailClick
     end

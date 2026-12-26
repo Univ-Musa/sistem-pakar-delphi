@@ -13,6 +13,7 @@ object frmMain: TfrmMain
   Menu = MainMenu1
   OldCreateOrder = False
   Position = poDesktopCenter
+  OnShow = FormShow
   PixelsPerInch = 96
   TextHeight = 15
   object pnlHeader: TPanel
@@ -121,9 +122,13 @@ object frmMain: TfrmMain
       Caption = '&Menu'
       object Loginf11: TMenuItem
         Caption = 'Login (F1)'
+        ShortCut = 112
+        OnClick = Loginf11Click
       end
       object LogoutF21: TMenuItem
         Caption = 'Logout (F2)'
+        ShortCut = 113
+        OnClick = LogoutF21Click
       end
       object Pengguna1: TMenuItem
         Caption = 'Pengguna'
@@ -176,11 +181,13 @@ object frmMain: TfrmMain
         end
         object HasilDiagnosa1: TMenuItem
           Caption = 'Hasil Diagnosa'
+          OnClick = HasilDiagnosa1Click
         end
       end
     end
     object About1: TMenuItem
       Caption = 'A&bout'
+      OnClick = About1Click
     end
   end
 end

@@ -1,12 +1,16 @@
 # Sistem Pakar Diagnosa Penyakit (`prPakar`)
 
-Aplikasi desktop **Sistem Pakar Diagnosa Penyakit** berbasis **Delphi 10.3 (Rio)**, **ZeosLib 8.0**, dan **MySQL 8.4** berdasarkan *Modul Praktikum Pemrograman Dasar* (BAB I–VIII).
+Aplikasi desktop **Sistem Pakar Diagnosa Penyakit** berbasis **Delphi 10.3 (Rio)**, **ZeosLib 8.0**, dan **MySQL 8.4** berdasarkan *Modul Praktikum Pemrograman Dasar* (BAB I–XI).
 
-## Fitur yang Sudah Tersedia
+## Fitur yang Tersedia
 - **Data Penyakit** (`uPenyakit`): CRUD data penyakit (`nm_penyakit`, `penyebab`, `diagnosa`, `pengobatan`, `pencegahan`).
 - **Data Gejala** (`uGejala`): CRUD data gejala.
 - **Basis Aturan** (`uAturan`): Pengaturan relasi penyakit dan gejala menggunakan `CheckListBox`.
 - **Diagnosa Penyakit** (`uKonsult`): Pelacakan / eliminasi kemungkinan penyakit berdasarkan gejala yang dipilih secara bertahap dan pencatatan riwayat ke tabel `hasil_konsultasi`.
+- **Laporan** (`uLaporan`): Menampilkan & mencetak (Preview HTML → Print / Save PDF) laporan Riwayat Hasil Diagnosa, Seluruh Data Penyakit, dan Seluruh Data Gejala.
+- **Login & Otoritas Menu** (`uLogin` + `Session`): Pengaturan akses menu admin vs mode pasien menggunakan hash SHA-256 (`System.Hash`).
+  - Akun default: **`admin`** / **`admin123`**
+- **Installer Script** (`installer/prPakar.iss`): Script Inno Setup siap pakai untuk membungkus aplikasi menjadi `Setup_prPakar_v1.0.0.exe`.
 
 ## Kebutuhan
 - Embarcadero **Delphi 10.3 (Rio)**
@@ -46,18 +50,22 @@ Tempelkan ke folder `lib/` dan folder output build (`Win32\Debug\`).
 prpakar/
 ├── database/
 │   └── pakar_db.sql       # Export struktur & data database pakar_db
+├── installer/
+│   └── prPakar.iss        # Script Inno Setup (BAB XI)
 ├── lib/                   # Runtime DLL MariaDB Connector/C (diabaikan Git)
 ├── src/
 │   ├── data/
 │   │   └── uDM.pas / .dfm # DataModule koneksi ZeosLib (Koneksi, Q1-Q3)
 │   ├── forms/
-│   │   ├── UMain.pas / .dfm     # Form utama & menu navigasi
+│   │   ├── UMain.pas / .dfm     # Form utama, menu navigasi & Session
 │   │   ├── uPenyakit.pas / .dfm # Form CRUD penyakit
 │   │   ├── uGejala.pas / .dfm   # Form CRUD gejala
 │   │   ├── uAturan.pas / .dfm   # Form basis aturan
-│   │   └── uKonsult.pas / .dfm  # Form diagnosa penyakit
+│   │   ├── uKonsult.pas / .dfm  # Form diagnosa penyakit
+│   │   ├── uLaporan.pas / .dfm  # Form laporan & preview HTML (BAB IX)
+│   │   └── uLogin.pas / .dfm    # Form login administrator (BAB X)
 │   └── utils/
-│       └── uLibrary.pas   # Helper SQL & UI
+│       └── uLibrary.pas   # Helper SQL, UI & SHA-256 Enkripsi
 ├── prPakar.dpr / .dproj   # File project Delphi
 ├── prPakar.res
 └── README.md

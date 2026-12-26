@@ -37,13 +37,19 @@ type
     lblWelcome: TLabel;
     lblDesc: TLabel;
     StatusBar1: TStatusBar;
+    procedure FormShow(Sender: TObject);
+    procedure Loginf11Click(Sender: TObject);
+    procedure LogoutF21Click(Sender: TObject);
     procedure Penyakit1Click(Sender: TObject);
     procedure Gejela1Click(Sender: TObject);
     procedure Keluar1Click(Sender: TObject);
     procedure BasisAturan1Click(Sender: TObject);
     procedure DiagnosaPenyakit1Click(Sender: TObject);
+    procedure HasilDiagnosa1Click(Sender: TObject);
+    procedure About1Click(Sender: TObject);
   private
-    { Private declarations }
+    CurrentUser: string;
+    procedure Session(Login: Boolean);
   public
     { Public declarations }
   end;
@@ -53,9 +59,74 @@ var
 
 implementation
 
-uses uPenyakit, uGejala, uLibrary, uAturan, uKonsult;
+uses uPenyakit, uGejala, uLibrary, uAturan, uKonsult, uLaporan, uLogin;
 
 {$R *.dfm}
+
+procedure TfrmMain.Session(Login: Boolean);
+begin
+  Loginf11.Visible := not Login;
+  LogoutF21.Visible := Login;
+  Pengguna1.Visible := Login;
+  BasisPengetahuan1.Visible := Login;
+  BasisAturan1.Visible := Login;
+  Laporan1.Visible := Login;
+  Data2.Visible := Login;
+  DiagnosaPenyakit1.Visible := True;
+
+  if Login then
+    StatusBar1.Panels[1].Text := 'Status: Login (' + CurrentUser + ')'
+  else
+  begin
+    CurrentUser := '';
+    StatusBar1.Panels[1].Text := 'Status: Mode Pasien (Belum Login)';
+  end;
+end;
+
+procedure TfrmMain.FormShow(Sender: TObject);
+begin
+  Session(False);
+end;
+
+procedure TfrmMain.Loginf11Click(Sender: TObject);
+begin
+  frmLogin := TfrmLogin.Create(Application);
+  try
+    if frmLogin.ShowModal = mrOk then
+    begin
+      CurrentUser := frmLogin.LoggedInUser;
+      Session(True);
+      Berhasil('Selamat datang, ' + CurrentUser + '!');
+    end;
+  finally
+    frmLogin.Free;
+  end;
+end;
+
+procedure TfrmMain.LogoutF21Click(Sender: TObject);
+begin
+  if Tanya('logout') then
+    Session(False);
+end;
+
+procedure TfrmMain.HasilDiagnosa1Click(Sender: TObject);
+begin
+  frmLaporan := TfrmLaporan.Create(Application);
+  try
+    frmLaporan.ShowModal;
+  finally
+    frmLaporan.Free;
+  end;
+end;
+
+procedure TfrmMain.About1Click(Sender: TObject);
+begin
+  MessageDlg(
+    'Sistem Pakar Diagnosa Penyakit (prPakar)' + sLineBreak +
+    'Versi 1.0.0 — Delphi 10.3 + ZeosLib 8.0 + MySQL 8.4' + sLineBreak + sLineBreak +
+    'Modul Praktikum Pemrograman Dasar (BAB I - XI)',
+    mtInformation, [mbOK], 0);
+end;
 
 procedure TfrmMain.DiagnosaPenyakit1Click(Sender: TObject);
 begin

@@ -8,7 +8,9 @@ uses
   uDM in 'src\data\uDM.pas' {DM: TDataModule},
   uGejala in 'src\forms\uGejala.pas' {frmGejala},
   uAturan in 'src\forms\uAturan.pas' {frmAturan},
-  uKonsult in 'src\forms\uKonsult.pas' {frmKonsult};
+  uKonsult in 'src\forms\uKonsult.pas' {frmKonsult},
+  uLaporan in 'src\forms\uLaporan.pas' {frmLaporan},
+  uLogin in 'src\forms\uLogin.pas' {frmLogin};
 
 {$R *.res}
 

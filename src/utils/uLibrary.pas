@@ -3,7 +3,7 @@ unit uLibrary;
 interface
 
 uses
-  System.SysUtils, System.UITypes, Vcl.Dialogs, Vcl.Forms, Vcl.StdCtrls,
+  System.SysUtils, System.UITypes, System.Hash, Vcl.Dialogs, Vcl.Forms, Vcl.StdCtrls,
   ZDataset;
 
 const
@@ -19,6 +19,8 @@ procedure TampilKeCombo(Combo: TComboBox; Query: TZQuery; _SQL: string);
 function FetchCodeCombo(Teks: string): string;
 function CekData(Query: TZQuery; nmTabel: string): Boolean;
 procedure KosongTabel(const Query: TZQuery; nmTabel: string);
+function Enkripsi(const Teks: string): string;
+function EscapeHTML(const S: string): string;
 
 implementation
 
@@ -113,6 +115,19 @@ end;
 procedure KosongTabel(const Query: TZQuery; nmTabel: string);
 begin
   CommandSQL(Query, 'TRUNCATE ' + nmTabel, False);
+end;
+
+function Enkripsi(const Teks: string): string;
+begin
+  Result := THashSHA2.GetHashString(Teks);
+end;
+
+function EscapeHTML(const S: string): string;
+begin
+  Result := StringReplace(S, '&', '&amp;', [rfReplaceAll]);
+  Result := StringReplace(Result, '<', '&lt;', [rfReplaceAll]);
+  Result := StringReplace(Result, '>', '&gt;', [rfReplaceAll]);
+  Result := StringReplace(Result, '"', '&quot;', [rfReplaceAll]);
 end;
 
 end.

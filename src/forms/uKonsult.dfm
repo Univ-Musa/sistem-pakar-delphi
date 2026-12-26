@@ -143,14 +143,25 @@ object frmKonsult: TfrmKonsult
         Font.Style = [fsBold]
         ParentFont = False
       end
+      object edCari: TEdit
+        AlignWithMargins = True
+        Left = 16
+        Top = 30
+        Width = 488
+        Height = 23
+        Anchors = [akLeft, akTop, akRight]
+        TabOrder = 1
+        TextHint = 'Cari gejala... (ketik untuk memfilter)'
+        OnChange = edCariChange
+      end
       object ListData: TListView
         AlignWithMargins = True
         Left = 16
-        Top = 32
+        Top = 60
         Width = 488
-        Height = 258
+        Height = 230
         Margins.Left = 16
-        Margins.Top = 32
+        Margins.Top = 60
         Margins.Right = 16
         Margins.Bottom = 16
         Align = alClient

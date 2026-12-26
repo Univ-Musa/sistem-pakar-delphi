@@ -18,6 +18,7 @@ type
     pnlCenter: TPanel;
     pnlLeft: TPanel;
     lblGejalaHeader: TLabel;
+    edCari: TEdit;
     ListData: TListView;
     pnlRight: TPanel;
     lblKandidatHeader: TLabel;
@@ -27,6 +28,7 @@ type
     BtnDetail: TButton;
     BtnTutup: TButton;
     procedure FormShow(Sender: TObject);
+    procedure edCariChange(Sender: TObject);
     procedure ListDataDblClick(Sender: TObject);
     procedure BtnOperasiClick(Sender: TObject);
     procedure BtnDetailClick(Sender: TObject);
@@ -51,16 +53,29 @@ uses
 {$R *.dfm}
 
 procedure TfrmKonsult.ViewGejala;
+var
+  FilterText: string;
 begin
+  FilterText := Trim(edCari.Text);
+
   if CekData(DM.Q1, 'taturan') then
-    _SQL := 'SELECT gejalaId, nm_gejala FROM gejala ORDER BY nm_gejala ASC'
+  begin
+    _SQL := 'SELECT gejalaId, nm_gejala FROM gejala ';
+    if FilterText <> '' then
+      _SQL := _SQL + 'WHERE nm_gejala LIKE ' + QuotedStr('%' + FilterText + '%') + ' ';
+    _SQL := _SQL + 'ORDER BY nm_gejala ASC';
+  end
   else
+  begin
     _SQL := 'SELECT DISTINCT gp.gejalaId, g.nm_gejala ' +
             'FROM gejala AS g, tpenyakit AS t, aturan AS gp ' +
             'WHERE g.gejalaId = gp.gejalaId ' +
             'AND gp.penyakitId = t.penyakitId ' +
-            'AND gp.gejalaId NOT IN (SELECT gejalaId FROM taturan) ' +
-            'ORDER BY g.nm_gejala ASC';
+            'AND gp.gejalaId NOT IN (SELECT gejalaId FROM taturan) ';
+    if FilterText <> '' then
+      _SQL := _SQL + 'AND g.nm_gejala LIKE ' + QuotedStr('%' + FilterText + '%') + ' ';
+    _SQL := _SQL + 'ORDER BY g.nm_gejala ASC';
+  end;
 
   CommandSQL(DM.Q2, _SQL, True);
   ListData.Items.Clear;
@@ -147,6 +162,7 @@ begin
   KosongTabel(DM.Q1, 'taturan');
   penyakitID := '';
   gejalaID := '';
+  edCari.Clear;
   Label3.Caption := 'Hasil Diagnosa:';
   labelPenyakit.Caption := 'Silakan double-click gejala di sebelah kiri';
   BtnOperasi.Enabled := False;
@@ -200,6 +216,12 @@ begin
     DaftarPenyakit.Free;
   end;
 
+  edCari.Clear;
+  ViewGejala;
+end;
+
+procedure TfrmKonsult.edCariChange(Sender: TObject);
+begin
   ViewGejala;
 end;
 

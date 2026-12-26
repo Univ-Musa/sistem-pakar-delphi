@@ -23,3 +23,6 @@ __recovery/
 
 # Runtime DLLs (copied from MariaDB Connector/C)
 *.dll
+
+# Installer build outputs
+installer/output/

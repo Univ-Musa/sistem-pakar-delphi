@@ -1,5 +1,6 @@
 object DM: TDM
   OldCreateOrder = False
+  OnCreate = DataModuleCreate
   Height = 150
   Width = 215
   object Koneksi: TZConnection
@@ -7,7 +8,7 @@ object DM: TDM
     Catalog = ''
     Properties.Strings = (
       'RawStringEncoding=DB_CP')
-    Connected = True
+    Connected = False
     DisableSavepoints = False
     HostName = 'localhost'
     Port = 3306

@@ -27,7 +27,7 @@ Name: "indonesian"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "Buat shortcut di Desktop"; GroupDescription: "Shortcut tambahan:"
 
 [Files]
-Source: "..\Win32\Debug\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\Win32\Release\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\lib\*.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\database\pakar_db.sql"; DestDir: "{app}\database"; Flags: ignoreversion
 

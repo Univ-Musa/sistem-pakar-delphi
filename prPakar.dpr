@@ -2,13 +2,13 @@ program prPakar;
 
 uses
   Vcl.Forms,
-  UMain in 'UMain.pas' {frmMain},
-  uPenyakit in 'uPenyakit.pas' {frmPenyakit},
-  uLibrary in 'uLibrary.pas',
-  uDM in 'uDM.pas' {DM: TDataModule},
-  uGejala in 'uGejala.pas' {frmGejala},
-  uAturan in 'uAturan.pas' {frmAturan},
-  uKonsult in 'uKonsult.pas' {frmKonsult};
+  UMain in 'src\forms\UMain.pas' {frmMain},
+  uPenyakit in 'src\forms\uPenyakit.pas' {frmPenyakit},
+  uLibrary in 'src\utils\uLibrary.pas',
+  uDM in 'src\data\uDM.pas' {DM: TDataModule},
+  uGejala in 'src\forms\uGejala.pas' {frmGejala},
+  uAturan in 'src\forms\uAturan.pas' {frmAturan},
+  uKonsult in 'src\forms\uKonsult.pas' {frmKonsult};
 
 {$R *.res}
 

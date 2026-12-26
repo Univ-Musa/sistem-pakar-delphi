@@ -34,24 +34,31 @@ Karena file `*.dll` diabaikan oleh `.gitignore`, salin file berikut dari instala
 - `libmariadb.dll`
 - Seluruh file `*.dll` di folder `plugin\` (terutama `caching_sha2_password.dll`)
 
-Tempelkan ke folder root project dan folder output build (`Win32\Debug\`).
+Tempelkan ke folder `lib/` dan folder output build (`Win32\Debug\`).
 
 ### 3. Buka & Jalankan di Delphi 10.3
 1. Buka `prPakar.dproj` di Delphi 10.3.
-2. Jika perlu, sesuaikan properti `LibraryLocation`, `User`, `Password`, dan `HostName` pada komponen `Koneksi` di `uDM.dfm`.
+2. Jika perlu, sesuaikan properti `LibraryLocation`, `User`, `Password`, dan `HostName` pada komponen `Koneksi` di `src/data/uDM.dfm`.
 3. Tekan **F9** untuk menjalankan aplikasi.
 
 ## Struktur Folder
 ```text
 prpakar/
 ├── database/
-│   └── pakar_db.sql     # Export struktur & data database pakar_db
-├── UMain.pas / .dfm     # Form utama & menu navigasi
-├── uDM.pas / .dfm       # DataModule koneksi ZeosLib (Koneksi, Q1-Q3)
-├── uLibrary.pas         # Helper SQL & UI
-├── uPenyakit.pas / .dfm # Form CRUD penyakit
-├── uGejala.pas / .dfm   # Form CRUD gejala
-├── uAturan.pas / .dfm   # Form basis aturan
-├── uKonsult.pas / .dfm  # Form diagnosa penyakit
-└── prPakar.dpr / .dproj # File project Delphi
+│   └── pakar_db.sql       # Export struktur & data database pakar_db
+├── lib/                   # Runtime DLL MariaDB Connector/C (diabaikan Git)
+├── src/
+│   ├── data/
+│   │   └── uDM.pas / .dfm # DataModule koneksi ZeosLib (Koneksi, Q1-Q3)
+│   ├── forms/
+│   │   ├── UMain.pas / .dfm     # Form utama & menu navigasi
+│   │   ├── uPenyakit.pas / .dfm # Form CRUD penyakit
+│   │   ├── uGejala.pas / .dfm   # Form CRUD gejala
+│   │   ├── uAturan.pas / .dfm   # Form basis aturan
+│   │   └── uKonsult.pas / .dfm  # Form diagnosa penyakit
+│   └── utils/
+│       └── uLibrary.pas   # Helper SQL & UI
+├── prPakar.dpr / .dproj   # File project Delphi
+├── prPakar.res
+└── README.md
 ```

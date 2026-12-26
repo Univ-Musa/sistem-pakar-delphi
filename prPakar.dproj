@@ -48,6 +48,7 @@
     <PropertyGroup Condition="'$(Base)'!=''">
         <DCC_DcuOutput>.\$(Platform)\$(Config)</DCC_DcuOutput>
         <DCC_ExeOutput>.\$(Platform)\$(Config)</DCC_ExeOutput>
+        <DCC_UnitSearchPath>src\forms;src\data;src\utils;$(DCC_UnitSearchPath)</DCC_UnitSearchPath>
         <DCC_E>false</DCC_E>
         <DCC_N>false</DCC_N>
         <DCC_S>false</DCC_S>
@@ -98,29 +99,29 @@
         <DelphiCompile Include="$(MainSource)">
             <MainSource>MainSource</MainSource>
         </DelphiCompile>
-        <DCCReference Include="UMain.pas">
+        <DCCReference Include="src\forms\UMain.pas">
             <Form>frmMain</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uPenyakit.pas">
+        <DCCReference Include="src\forms\uPenyakit.pas">
             <Form>frmPenyakit</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uLibrary.pas"/>
-        <DCCReference Include="uDM.pas">
+        <DCCReference Include="src\utils\uLibrary.pas"/>
+        <DCCReference Include="src\data\uDM.pas">
             <Form>DM</Form>
             <FormType>dfm</FormType>
             <DesignClass>TDataModule</DesignClass>
         </DCCReference>
-        <DCCReference Include="uGejala.pas">
+        <DCCReference Include="src\forms\uGejala.pas">
             <Form>frmGejala</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uAturan.pas">
+        <DCCReference Include="src\forms\uAturan.pas">
             <Form>frmAturan</Form>
             <FormType>dfm</FormType>
         </DCCReference>
-        <DCCReference Include="uKonsult.pas">
+        <DCCReference Include="src\forms\uKonsult.pas">
             <Form>frmKonsult</Form>
             <FormType>dfm</FormType>
         </DCCReference>

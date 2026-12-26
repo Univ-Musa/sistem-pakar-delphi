@@ -16,8 +16,8 @@ object DM: TDM
     Password = ''
     Protocol = 'mariadb'
     LibraryLocation = 
-      'C:\Users\Musa\Documents\Embarcadero\Studio\Projects\prpakar\libm' +
-      'ariadb.dll'
+      'C:\Users\Musa\Documents\Embarcadero\Studio\Projects\prpakar\lib\' +
+      'libmariadb.dll'
     Left = 96
     Top = 104
   end

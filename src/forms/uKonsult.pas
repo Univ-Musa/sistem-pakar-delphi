@@ -37,7 +37,7 @@ type
     _SQL: string;
     procedure ViewGejala;
   public
-    { Public declarations }
+    NamaPasien: string;
   end;
 
 var
@@ -207,12 +207,18 @@ begin
 end;
 
 procedure TfrmKonsult.BtnDetailClick(Sender: TObject);
+var
+  PasienStr: string;
 begin
   if penyakitID = '' then Exit;
 
+  PasienStr := Trim(NamaPasien);
+  if PasienStr = '' then
+    PasienStr := 'Pasien';
+
   CommandSQL(DM.Q1,
     'INSERT INTO hasil_konsultasi (penyakitId, nm_pasien, tgl_konsultasi) VALUES (' +
-    QuotedStr(penyakitID) + ', ' + QuotedStr('Pasien') + ', CURDATE())', False);
+    QuotedStr(penyakitID) + ', ' + QuotedStr(PasienStr) + ', CURDATE())', False);
 
   if CommandSQL(DM.Q2, 'SELECT * FROM penyakit WHERE penyakitId=' + QuotedStr(penyakitID), True) and
      (not DM.Q2.IsEmpty) then

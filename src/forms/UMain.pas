@@ -40,11 +40,15 @@ type
     procedure FormShow(Sender: TObject);
     procedure Loginf11Click(Sender: TObject);
     procedure LogoutF21Click(Sender: TObject);
+    procedure Pengguna1Click(Sender: TObject);
     procedure Penyakit1Click(Sender: TObject);
     procedure Gejela1Click(Sender: TObject);
     procedure Keluar1Click(Sender: TObject);
     procedure BasisAturan1Click(Sender: TObject);
+    procedure Registrasi1Click(Sender: TObject);
     procedure DiagnosaPenyakit1Click(Sender: TObject);
+    procedure Pasien1Click(Sender: TObject);
+    procedure Pasien2Click(Sender: TObject);
     procedure HasilDiagnosa1Click(Sender: TObject);
     procedure About1Click(Sender: TObject);
   private
@@ -59,7 +63,8 @@ var
 
 implementation
 
-uses uPenyakit, uGejala, uLibrary, uAturan, uKonsult, uLaporan, uLogin;
+uses uPenyakit, uGejala, uLibrary, uAturan, uKonsult, uLaporan, uLogin,
+  uPengguna, uPasien;
 
 {$R *.dfm}
 
@@ -109,10 +114,67 @@ begin
     Session(False);
 end;
 
+procedure TfrmMain.Pengguna1Click(Sender: TObject);
+begin
+  frmPengguna := TfrmPengguna.Create(Application);
+  try
+    frmPengguna.ShowModal;
+  finally
+    frmPengguna.Free;
+  end;
+end;
+
+procedure TfrmMain.Registrasi1Click(Sender: TObject);
+var
+  NamaPasien: string;
+begin
+  frmPasien := TfrmPasien.Create(Application);
+  try
+    frmPasien.ModeRegistrasi := True;
+    if frmPasien.ShowModal = mrOk then
+      NamaPasien := frmPasien.SelectedNamaPasien
+    else
+      Exit;
+  finally
+    frmPasien.Free;
+  end;
+
+  frmKonsult := TfrmKonsult.Create(Application);
+  try
+    frmKonsult.NamaPasien := NamaPasien;
+    frmKonsult.ShowModal;
+  finally
+    frmKonsult.Free;
+  end;
+end;
+
+procedure TfrmMain.Pasien1Click(Sender: TObject);
+begin
+  frmPasien := TfrmPasien.Create(Application);
+  try
+    frmPasien.ModeRegistrasi := False;
+    frmPasien.ShowModal;
+  finally
+    frmPasien.Free;
+  end;
+end;
+
+procedure TfrmMain.Pasien2Click(Sender: TObject);
+begin
+  frmLaporan := TfrmLaporan.Create(Application);
+  try
+    frmLaporan.InitialIndex := 3;
+    frmLaporan.ShowModal;
+  finally
+    frmLaporan.Free;
+  end;
+end;
+
 procedure TfrmMain.HasilDiagnosa1Click(Sender: TObject);
 begin
   frmLaporan := TfrmLaporan.Create(Application);
   try
+    frmLaporan.InitialIndex := 0;
     frmLaporan.ShowModal;
   finally
     frmLaporan.Free;

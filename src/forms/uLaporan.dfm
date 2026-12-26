@@ -74,7 +74,8 @@ object frmLaporan: TfrmLaporan
       Items.Strings = (
         'Riwayat Hasil Diagnosa'
         'Seluruh Data Penyakit'
-        'Seluruh Data Gejala')
+        'Seluruh Data Gejala'
+        'Seluruh Data Pasien')
     end
     object lblTotal: TLabel
       Left = 412

@@ -84,7 +84,7 @@ CREATE TABLE `hasil_konsultasi` (
   `nm_pasien` varchar(100) DEFAULT 'Pasien',
   `tgl_konsultasi` date NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -93,8 +93,35 @@ CREATE TABLE `hasil_konsultasi` (
 
 LOCK TABLES `hasil_konsultasi` WRITE;
 /*!40000 ALTER TABLE `hasil_konsultasi` DISABLE KEYS */;
-INSERT INTO `hasil_konsultasi` VALUES (1,2,'Pasien','2026-12-26');
+INSERT INTO `hasil_konsultasi` VALUES (1,2,'Pasien','2026-12-26'),(2,2,'Pasien','2026-12-26');
 /*!40000 ALTER TABLE `hasil_konsultasi` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `pasien`
+--
+
+DROP TABLE IF EXISTS `pasien`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `pasien` (
+  `kd_pasien` int NOT NULL AUTO_INCREMENT,
+  `nm_pasien` varchar(100) NOT NULL,
+  `jk` enum('L','P') NOT NULL DEFAULT 'L',
+  `umur` tinyint unsigned NOT NULL DEFAULT '0',
+  `alamat` varchar(200) DEFAULT '',
+  `tgl_daftar` date NOT NULL,
+  PRIMARY KEY (`kd_pasien`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `pasien`
+--
+
+LOCK TABLES `pasien` WRITE;
+/*!40000 ALTER TABLE `pasien` DISABLE KEYS */;
+/*!40000 ALTER TABLE `pasien` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -164,7 +191,7 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-26 15:09:03
+-- Dump completed on 2026-12-26 15:19:24
 -- MySQL dump 10.13  Distrib 8.4.3, for Win64 (x86_64)
 --
 -- Host: localhost    Database: pakar_db
@@ -215,4 +242,4 @@ CREATE TABLE `tpenyakit` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-26 15:09:03
+-- Dump completed on 2026-12-26 15:19:24

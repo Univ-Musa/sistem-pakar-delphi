@@ -132,6 +132,7 @@ object frmMain: TfrmMain
       end
       object Pengguna1: TMenuItem
         Caption = 'Pengguna'
+        OnClick = Pengguna1Click
       end
       object N1: TMenuItem
         Caption = '-'
@@ -163,6 +164,7 @@ object frmMain: TfrmMain
       Caption = '&Diagnosa'
       object Registrasi1: TMenuItem
         Caption = 'Registrasi'
+        OnClick = Registrasi1Click
       end
       object DiagnosaPenyakit1: TMenuItem
         Caption = 'Diagnosa Penyakit'
@@ -173,11 +175,13 @@ object frmMain: TfrmMain
       Caption = 'D&ata'
       object Pasien1: TMenuItem
         Caption = 'Pasien'
+        OnClick = Pasien1Click
       end
       object Laporan1: TMenuItem
         Caption = 'Laporan'
         object Pasien2: TMenuItem
           Caption = 'Pasien'
+          OnClick = Pasien2Click
         end
         object HasilDiagnosa1: TMenuItem
           Caption = 'Hasil Diagnosa'

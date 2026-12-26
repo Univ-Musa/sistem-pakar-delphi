@@ -10,7 +10,9 @@ uses
   uAturan in 'src\forms\uAturan.pas' {frmAturan},
   uKonsult in 'src\forms\uKonsult.pas' {frmKonsult},
   uLaporan in 'src\forms\uLaporan.pas' {frmLaporan},
-  uLogin in 'src\forms\uLogin.pas' {frmLogin};
+  uLogin in 'src\forms\uLogin.pas' {frmLogin},
+  uPengguna in 'src\forms\uPengguna.pas' {frmPengguna},
+  uPasien in 'src\forms\uPasien.pas' {frmPasien};
 
 {$R *.res}
 

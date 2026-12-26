@@ -28,7 +28,7 @@ type
     procedure MuatLaporan;
     procedure BukaPreviewHTML(const JudulLaporan: string);
   public
-    { Public declarations }
+    InitialIndex: Integer;
   end;
 
 var
@@ -44,7 +44,10 @@ uses
 procedure TfrmLaporan.FormShow(Sender: TObject);
 begin
   Caption := judul + ' - Laporan';
-  cmbJenis.ItemIndex := 0;
+  if (InitialIndex >= 0) and (InitialIndex < cmbJenis.Items.Count) then
+    cmbJenis.ItemIndex := InitialIndex
+  else
+    cmbJenis.ItemIndex := 0;
   MuatLaporan;
 end;
 
@@ -87,6 +90,14 @@ begin
         SQLText :=
           'SELECT gejalaId AS "ID", nm_gejala AS "Nama Gejala" ' +
           'FROM gejala ORDER BY gejalaId ASC';
+      end;
+    3: // Seluruh Data Pasien
+      begin
+        SQLText :=
+          'SELECT kd_pasien AS "ID", nm_pasien AS "Nama Pasien", ' +
+          'jk AS "JK", umur AS "Umur", alamat AS "Alamat", ' +
+          'tgl_daftar AS "Tgl Daftar" ' +
+          'FROM pasien ORDER BY kd_pasien ASC';
       end;
   else
     Exit;

@@ -3,7 +3,7 @@
 ; Cara pakai: Buka file ini di Inno Setup Compiler lalu klik Build -> Compile (Ctrl+F9)
 
 #define MyAppName "Sistem Pakar Diagnosa Penyakit"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.1.0"
 #define MyAppPublisher "Univ-Musa"
 #define MyAppExeName "prPakar.exe"
 

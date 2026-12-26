@@ -1,0 +1,25 @@
+# Delphi build outputs
+Win32/
+Win64/
+*.exe
+*.dcu
+*.bpl
+*.dcp
+*.map
+*.rsm
+*.tds
+*.drc
+
+# Delphi IDE & history files
+__history/
+__recovery/
+*.local
+*.identcache
+*.projdata
+*.tvsconfig
+*.stat
+*.~*
+*.bak
+
+# Runtime DLLs (copied from MariaDB Connector/C)
+*.dll

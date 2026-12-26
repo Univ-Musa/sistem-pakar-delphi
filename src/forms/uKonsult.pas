@@ -82,6 +82,7 @@ begin
   finally
     ListData.Items.EndUpdate;
   end;
+  AutoFitListView(ListData);
 
   CommandSQL(DM.Q3,
     'SELECT DISTINCT t.penyakitId, p.nm_penyakit ' +
@@ -107,6 +108,7 @@ begin
   finally
     ListView1.Items.EndUpdate;
   end;
+  AutoFitListView(ListView1);
 
   if (not CekData(DM.Q1, 'taturan')) and (DM.Q3.RecordCount = 1) then
   begin

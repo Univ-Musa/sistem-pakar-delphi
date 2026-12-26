@@ -3,7 +3,7 @@ object frmLaporan: TfrmLaporan
   Top = 0
   Caption = 'Laporan Sistem Pakar'
   ClientHeight = 520
-  ClientWidth = 860
+  ClientWidth = 1040
   Color = 16119285
   Font.Charset = DEFAULT_CHARSET
   Font.Color = clWindowText
@@ -18,7 +18,7 @@ object frmLaporan: TfrmLaporan
   object pnlTop: TPanel
     Left = 0
     Top = 0
-    Width = 860
+    Width = 1040
     Height = 48
     Align = alTop
     BevelOuter = bvNone
@@ -127,7 +127,7 @@ object frmLaporan: TfrmLaporan
   object gbAksi: TGroupBox
     Left = 0
     Top = 462
-    Width = 860
+    Width = 1040
     Height = 58
     Align = alBottom
     TabOrder = 3
@@ -150,7 +150,7 @@ object frmLaporan: TfrmLaporan
       OnClick = cmbJenisChange
     end
     object BtnTutup: TButton
-      Left = 734
+      Left = 914
       Top = 15
       Width = 110
       Height = 32

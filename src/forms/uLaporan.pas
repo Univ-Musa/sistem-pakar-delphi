@@ -137,6 +137,7 @@ begin
     lvData.Items.EndUpdate;
   end;
 
+  AutoFitListView(lvData);
   lblTotal.Caption := 'Total data: ' + IntToStr(DM.Q1.RecordCount);
 end;
 

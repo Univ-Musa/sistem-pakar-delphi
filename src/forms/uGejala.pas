@@ -68,6 +68,7 @@ begin
   finally
     ListData.Items.EndUpdate;
   end;
+  AutoFitListView(ListData);
 end;
 
 procedure TfrmGejala.FormShow(Sender: TObject);

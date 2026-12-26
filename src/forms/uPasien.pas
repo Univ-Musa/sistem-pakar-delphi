@@ -92,6 +92,7 @@ begin
   finally
     lvPasien.Items.EndUpdate;
   end;
+  AutoFitListView(lvPasien);
 end;
 
 procedure TfrmPasien.FormShow(Sender: TObject);

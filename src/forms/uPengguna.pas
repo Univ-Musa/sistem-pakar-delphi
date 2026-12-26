@@ -80,6 +80,7 @@ begin
   finally
     lvPengguna.Items.EndUpdate;
   end;
+  AutoFitListView(lvPengguna);
 end;
 
 procedure TfrmPengguna.FormShow(Sender: TObject);
